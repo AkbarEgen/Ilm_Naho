@@ -1,0 +1,566 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>الإعراب اللفظي والتقديري</title>
+<meta name="claude:search" content="Interaktiv leseside om synlig (lafẓī) og skjult (taqdīrī) iʿrāb i at-Tuḥfa as-Saniyya, side 19–21: taʿadhdhur, thiql og munāsaba, ism maqṣūr, ism manqūṣ og ord med yāʾ al-mutakallim. Trykk på arabiske ord for transkripsjon og norsk oversettelse, les full iʿrāb av eksemplene og ta en quiz på åtte spørsmål.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: a two-column reading desk — Norwegian on the left, Arabic on the right (stacks Arabic-first on phones); colors taken from the book's green-and-gold cover */
+:root{
+  --bg:#F1F4F1; --paper:#FAFCFA; --ink:#17211C; --muted:#5B6962; --rule:#D3DBD6;
+  --accent:#1C5A45; --gold:#8E620E; --hl:#DCEAE2; --matn:#E7EFEA;
+  --pop-bg:#15201A; --pop-fg:#F4F7F5; --pop-tr:#9FD6BE;
+  --on-fg:#F4F7F5;
+  --f-ar:"Amiri","Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+  --f-text:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-ui:"Alegreya Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1613; --paper:#141D19; --ink:#E5ECE8; --muted:#93A39B; --rule:#2A3631;
+    --accent:#72C3A3; --gold:#DBAF5A; --hl:#1E2E27; --matn:#16241E;
+    --pop-bg:#E5ECE8; --pop-fg:#101814; --pop-tr:#1C5A45; --on-fg:#0F1613;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --paper:#141D19; --ink:#E5ECE8; --muted:#93A39B; --rule:#2A3631;
+  --accent:#72C3A3; --gold:#DBAF5A; --hl:#1E2E27; --matn:#16241E;
+  --pop-bg:#E5ECE8; --pop-fg:#101814; --pop-tr:#1C5A45; --on-fg:#0F1613;
+  color-scheme:dark;
+}
+:root{--ok:#1E7448; --ok-bg:#E0F0E6; --bad:#B0392C; --bad-bg:#F7E2DE}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--ok:#72CF9A; --ok-bg:#163020; --bad:#F08A7E; --bad-bg:#3A1C19} }
+:root[data-theme="dark"]{--ok:#72CF9A; --ok-bg:#163020; --bad:#F08A7E; --bad-bg:#3A1C19}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-ui); font-size:16px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:28px 64px;
+}
+main{max-width:1080px; margin:0 auto}
+
+/* Header */
+header{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 24px; align-items:end;
+  padding-bottom:22px; border-bottom:1px solid var(--rule)}
+.h-ar{grid-column:2; grid-row:1 / span 2; font-family:var(--f-ar); font-weight:700;
+  font-size:clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height:1.5; color:var(--accent); margin:0}
+.h-no{grid-column:1; margin:0; font-family:var(--f-text); font-weight:500;
+  font-size:clamp(1.5rem,1.2rem + 1vw,2rem); text-wrap:balance}
+.meta{grid-column:1; margin:0; color:var(--muted); font-size:.95rem; line-height:1.45}
+@media (max-width:620px){
+  header{grid-template-columns:minmax(0,1fr)}
+  .h-ar{grid-column:1; grid-row:auto; text-align:right}
+}
+
+.bar{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+  padding:16px 0 6px}
+.hint{margin:0; color:var(--muted); font-size:.95rem}
+.hint b{color:var(--ink); font-weight:500}
+.toggles{display:flex; gap:8px; flex-wrap:wrap}
+.tg{font:500 .9rem var(--f-ui); color:var(--ink); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:.42rem .9rem; cursor:pointer}
+.tg:hover{border-color:var(--accent)}
+.tg[aria-pressed="true"]{background:var(--accent); color:var(--on-fg); border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.note{margin:4px 0 0; font-size:.85rem; color:var(--muted); max-width:70ch; line-height:1.45}
+
+/* Rows */
+.row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  grid-template-areas:"lbl lbl" "no ar"; gap:4px 40px; padding:18px 0; border-bottom:1px solid var(--rule)}
+.row > .no{grid-area:no; min-width:0}
+.row > .ar{grid-area:ar; min-width:0}
+.lbl{grid-area:lbl; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.k-matn .lbl{color:var(--gold)}
+@media (max-width:720px){
+  .row{grid-template-columns:minmax(0,1fr); grid-template-areas:"lbl" "ar" "no"; gap:6px}
+}
+.k-matn{background:var(--matn); border-bottom-color:transparent; border-radius:4px;
+  padding-inline:18px; margin-block:6px}
+.k-matn .ar p{font-weight:700; color:var(--accent)}
+
+.sec{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:12px;
+  padding:34px 0 4px; border-bottom:2px solid var(--ink)}
+.sec h2{margin:0; font-family:var(--f-text); font-weight:500; font-size:1.3rem}
+.sec .ar{font-family:var(--f-ar); font-size:1.6rem; font-weight:700; line-height:1.6}
+
+.page{display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.78rem;
+  letter-spacing:.1em; text-transform:uppercase; padding:22px 0 4px}
+.page::before,.page::after{content:""; flex:1; border-top:1px dashed var(--rule)}
+
+/* Arabic text */
+.ar{direction:rtl; text-align:right}
+.ar p{margin:0; font-family:var(--f-ar); font-size:clamp(1.45rem, 1.2rem + .9vw, 1.8rem); line-height:2.25}
+.g{white-space:nowrap}
+.pn{color:var(--muted)}
+.q,.qb{color:var(--gold)}
+.poem{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 3em}
+
+/* Word buttons */
+.w{font:inherit; color:inherit; background:none; border:0; margin:0; padding:0 .08em;
+  border-radius:6px; cursor:pointer; line-height:inherit; -webkit-tap-highlight-color:transparent}
+.w:hover{background:var(--hl)}
+.w.on{background:var(--accent); color:var(--on-fg)}
+.w:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.il{display:none}
+body.inter .ar p{line-height:1.7}
+body.inter .w{display:inline-flex; flex-direction:column; align-items:center; vertical-align:top;
+  padding:.05em .25em .35em; margin-block:.15em}
+body.inter .il{display:flex; flex-direction:column; align-items:center; gap:1px;
+  direction:ltr; font-family:var(--f-ui); font-weight:400; font-size:.78rem; line-height:1.2;
+  white-space:normal; max-width:8.5rem; text-align:center; color:var(--muted)}
+body.inter .il i{font-family:var(--f-text); color:var(--accent); font-size:.85rem}
+body.inter .w.on .il, body.inter .w.on .il i{color:var(--on-fg)}
+
+/* Norwegian */
+.no p{margin:0; font-family:var(--f-text); font-size:1.08rem; line-height:1.6; max-width:62ch}
+.k-poem .no p{font-style:italic}
+body.notr .no{cursor:pointer}
+body.notr .no p{filter:blur(6px); user-select:none; transition:filter .2s}
+body.notr .no.shown p{filter:none; user-select:auto}
+
+/* Popover */
+#pop{position:absolute; z-index:30; left:0; top:0; background:var(--pop-bg); color:var(--pop-fg);
+  border-radius:10px; padding:.5rem .8rem .55rem; text-align:center;
+  max-width:min(17rem, calc(100vw - 32px)); box-shadow:0 10px 28px rgba(0,0,0,.22);
+  animation:pop .14s ease-out}
+#pop::after{content:""; position:absolute; left:var(--ax,50%); bottom:-6px; width:12px; height:12px;
+  background:var(--pop-bg); transform:translateX(-50%) rotate(45deg)}
+#pop.below::after{bottom:auto; top:-6px}
+#pop .tr{font-family:var(--f-text); font-style:italic; font-size:1.12rem; color:var(--pop-tr); line-height:1.3}
+#pop .gl{font-size:1rem; line-height:1.35; margin-top:2px}
+@keyframes pop{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ #pop{animation:none} body.notr .no p{transition:none} }
+
+/* Quiz */
+.quiz{margin-top:10px}
+.qs{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:14px; counter-reset:q}
+.qi{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:16px 18px; counter-increment:q; min-width:0}
+.qi h3{margin:0; font:500 1.08rem/1.45 var(--f-text); display:flex; gap:.7em}
+.qi h3::before{content:counter(q); font:700 .8rem var(--f-ui); color:var(--gold); padding-top:.3em; min-width:1em}
+.qx{direction:rtl; text-align:right; font-family:var(--f-ar); font-size:1.65rem; line-height:1.9; margin-top:6px; color:var(--accent); font-weight:700}
+.opts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px}
+@media (max-width:560px){ .opts{grid-template-columns:minmax(0,1fr)} }
+.opt{font:400 1rem/1.35 var(--f-ui); text-align:left; color:var(--ink); background:var(--bg); border:1px solid var(--rule);
+  border-radius:8px; padding:.55rem .8rem; cursor:pointer; display:flex; align-items:center; gap:.5em; min-height:2.9rem; min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.opt:disabled{cursor:default; color:var(--ink)}
+.opt .mk{margin-left:auto; font-weight:700; padding-left:.4em}
+.opt.ok{border-color:var(--ok); background:var(--ok-bg)} .opt.ok .mk{color:var(--ok)}
+.opt.bad{border-color:var(--bad); background:var(--bad-bg)} .opt.bad .mk{color:var(--bad)}
+.opt.dim{opacity:.5}
+.ai{font-family:var(--f-ar); font-size:1.3em; line-height:1.3}
+.exp{margin:12px 0 0; font-family:var(--f-text); font-size:1.02rem; line-height:1.55; max-width:68ch}
+.exp b{color:var(--ok); font-weight:500} .exp.wrong b{color:var(--bad)}
+.score{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:16px;
+  padding:14px 18px; border-radius:8px; background:var(--matn)}
+.score strong{font-family:var(--f-text); font-size:1.15rem; font-weight:500; font-variant-numeric:tabular-nums}
+
+.back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 8px;color:var(--accent);font:500 .98rem var(--f-ui);text-decoration:none}
+.back:hover{text-decoration:underline}
+.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Quotes from the book, iʿrāb lines, notes */
+.k-cite{background:var(--matn); border-bottom-color:transparent; border-radius:4px; padding-inline:18px; margin-block:6px}
+.k-cite .lbl{color:var(--gold)}
+.k-cite .ar p{font-weight:700; color:var(--accent)}
+.k-irab .lbl{color:var(--accent)}
+.k-irab .ar p{font-size:clamp(1.3rem, 1.15rem + .6vw, 1.6rem)}
+.row.k-note{grid-template-columns:minmax(0,1fr); grid-template-areas:"lbl" "ar" "no"; gap:6px;
+  background:var(--paper); border:1px solid var(--rule); border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0; padding:14px 18px; margin-block:12px}
+.k-note .lbl{color:var(--gold)}
+.k-note .ar p{font-size:clamp(1.35rem, 1.15rem + .7vw, 1.65rem); line-height:2}
+.k-note .no p{max-width:75ch}
+.k-note .no p + p{margin-top:.55em}
+.k-note .no b{font-weight:700}
+/* Overview table */
+.grid{padding:14px 0 4px}
+.grid table{width:100%; border-collapse:collapse; table-layout:fixed}
+.grid th{font:700 .85rem var(--f-ui); color:var(--muted); padding:8px 4px; border-bottom:2px solid var(--ink); text-align:center}
+.grid th:first-child, .grid td:first-child{text-align:left; width:36%}
+.grid td{padding:12px 4px; border-bottom:1px solid var(--rule); text-align:center; vertical-align:middle}
+.gw{display:inline-block; font:700 1.55rem/1.5 var(--f-ar); color:var(--accent)}
+.gn{display:block; font-size:.85rem; color:var(--muted); line-height:1.3}
+.ch{display:inline-block; font:700 .78rem/1.6 var(--f-ui); padding:0 .6em; border-radius:999px}
+.ch.s{background:var(--hl); color:var(--ink)}
+.ch.v{background:var(--accent); color:var(--on-fg)}
+.rs{display:block; font:400 1.2rem/1.5 var(--f-ar); color:var(--gold)}
+.lg{display:flex; flex-wrap:wrap; gap:4px 18px; margin:12px 0 0; color:var(--muted); font-size:.92rem}
+.lg .la{font-family:var(--f-ar); font-size:1.15rem; color:var(--gold)}
+@media (max-width:480px){ .gw{font-size:1.3rem} .ch{font-size:.72rem} .rs{font-size:1.05rem} }
+
+footer{margin-top:28px; color:var(--muted); font-size:.85rem; line-height:1.5; max-width:70ch}
+</style>
+
+<main>
+  <a class="back" href="../index.html">← Alle leksjoner</a>
+  <header>
+    <p class="h-ar" id="h-ar"></p>
+    <h1 class="h-no">Synlig og skjult iʿrāb</h1>
+    <p class="meta">at-Tuḥfa as-Saniyya · Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd · side 19–21</p>
+  </header>
+
+  <div class="bar">
+    <p class="hint"><b>Trykk på et arabisk ord</b> for transkripsjon og oversettelse.</p>
+    <div class="toggles">
+      <button class="tg" id="t-inter" type="button" aria-pressed="false">Ord for ord</button>
+      <button class="tg" id="t-notr" type="button" aria-pressed="false">Skjul norsk</button>
+    </div>
+  </div>
+  <p class="note">Forklaringene bygger på notatene dine fra timen. Eksemplene og definisjonene merket «Sitat fra boka» og «Eksempler fra boka» står ordrett. Resten er skrevet med egne ord, med de samme fagbegrepene. Med «Skjul norsk» kan du teste deg selv: trykk på en uskarp oversettelse for å vise den.</p>
+
+  <div id="text"></div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-h">
+    <div class="sec"><h2 id="quiz-h">Test deg selv</h2><div class="ar" lang="ar">اِخْتَبِرْ نَفْسَكَ</div></div>
+    <ol class="qs" id="qs"></ol>
+    <div class="score"><strong id="score-t"></strong><button class="tg" id="q-reset" type="button">Start på nytt</button></div>
+  </section>
+
+  <footer>Ordoversettelsene er bokstavelige der det hjelper å se strukturen; den fulle norske oversettelsen står ved siden av hver del.</footer>
+</main>
+
+<div id="pop" role="tooltip" hidden><div class="tr"></div><div class="gl"></div></div>
+
+<script>
+const HEAD = [["الإِعْرَابُ","al-iʿrābu","iʿrāb (bøyningen)"],["اللَّفْظِيُّ","al-lafẓiyyu","den uttalte (synlige)"],["وَالتَّقْدِيرِيُّ","wa-t-taqdīriyyu","og den underforståtte (skjulte)"]];
+
+/* Repeated pieces of the iʿrāb formulas */
+const W = {
+  alama: [["وَعَلَامَةُ","wa-ʿalāmatu","og tegnet på"],["رَفْعِهِ","rafʿihi","dets rafʿ"],["الضَّمَّةُ","aḍ-ḍammatu","er ḍamma"],["المُقَدَّرَةُ","al-muqaddaratu","den underforståtte"],["عَلَى","ʿalā","på"]],
+  manaa: [["مَنَعَ","manaʿa","hindret"],["مِنْ","min","fra"],["ظُهُورِهَا","ẓuhūrihā","at den vises"]],
+  atf: [["الوَاوُ","al-wāwu","wāw-en"],":",["حَرْفُ","ḥarfu","partikkel for"],["عَطْفٍ","ʿaṭfin","sammenbinding"],"،"],
+  matuf: [["مَعْطُوفٌ","maʿṭūfun","koblet"],["عَلَى","ʿalā","til"],["الفَتَى","al-fatā","al-fatā"],["مَرْفُوعٌ","marfūʿun","marfūʿ"],"،"],
+  munasaba: [["اشْتِغَالُ","ishtighālu","at er opptatt"],["المَحَلِّ","al-maḥalli","plassen"],["بِحَرَكَةِ","bi-ḥarakati","av vokalen for"],["المُنَاسَبَةِ","al-munāsabati","tilpasningen"]]
+};
+
+const DATA = [
+{t:"note", lbl:"Viktig ord", ar:[["يَقْتَضِي","yaqtaḍī","krever / gjør nødvendig"],"·","«",["عَامِلٌ","ʿāmilun","en ʿāmil (styrende ord)"],["يَقْتَضِي","yaqtaḍī","som krever"],["نَصْبَهُ","naṣbahu","at det står i naṣb (lit. dets naṣb)"],"»"],
+ no:"Yaqtaḍī betyr «krever» eller «gjør nødvendig». Boka bruker ordet om ʿāmil-en, ordet som styrer: «lan» er en ʿāmil som krever naṣb, og «lam» er en ʿāmil som krever jazm."},
+
+{t:"page", n:"Side 19"},
+{t:"sec", no:"Endringen skjer på slutten av ordet", ar:[["آخِرُ","ākhiru","slutten av"],["الكَلِمَةِ","al-kalimati","ordet"]]},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:[
+ "«",["حَضَرَ","ḥaḍara","kom"],["مُحَمَّدٌ","muḥammadun","Muḥammad"],"»","·","«",["رَأَيْتُ","raʾaytu","jeg så"],["مُحَمَّدًا","muḥammadan","Muḥammad"],"»","·","«",["حَظِيتُ","ḥaẓītu","jeg ble beæret"],["بِمُحَمَّدٍ","bi-muḥammadin","med Muḥammad"],"»"],
+ no:"«Muḥammad kom» · «Jeg så Muḥammad» · «Jeg ble beæret med (å møte) Muḥammad»."},
+{t:"blk", k:"sharh", lbl:"Kommentaren · omskrevet", ar:[
+ ["مُحَمَّدٌ","muḥammadun","Muḥammad"],["فِي","fī","i"],["الأَوَّلِ","al-awwali","det første"],["مَرْفُوعٌ","marfūʿun","er marfūʿ"],"،",["لِأَنَّ","li-anna","fordi"],["العَامِلَ","al-ʿāmila","ʿāmil-en"],"«",["حَضَرَ","ḥaḍara","ḥaḍara"],"»",["يَقْتَضِي","yaqtaḍī","krever"],["رَفْعَهُ","rafʿahu","rafʿ på det"],["فَاعِلًا","fāʿilan","som fāʿil"],"،",["وَفِي","wa-fī","og i"],["الثَّانِي","ath-thānī","det andre"],["مَنْصُوبٌ","manṣūbun","manṣūb"],"،",["لِأَنَّ","li-anna","fordi"],["العَامِلَ","al-ʿāmila","ʿāmil-en"],["تَغَيَّرَ","taghayyara","har endret seg"],["إِلَى","ilā","til"],"«",["رَأَيْتُ","raʾaytu","raʾaytu"],"»","،",["وَفِي","wa-fī","og i"],["الثَّالِثِ","ath-thālithi","det tredje"],["مَجْرُورٌ","majrūrun","majrūr"],"،",["لِأَنَّ","li-anna","fordi"],["العَامِلَ","al-ʿāmila","ʿāmil-en"],["هُوَ","huwa","er"],["البَاءُ","al-bāʾu","bāʾ-en"],"."],
+ no:"Muḥammad er marfūʿ i det første eksemplet, fordi ʿāmil-en «ḥaḍara» krever rafʿ på det som fāʿil. I det andre er det manṣūb, fordi ʿāmil-en er byttet ut med «raʾaytu», som krever naṣb. I det tredje er det majrūr, fordi ʿāmil-en nå er bāʾ-en (bi-), som krever jarr. Ordet er det samme. Det er ʿāmil-en som endrer seg, og den bestemmer vokalen på slutten."},
+{t:"page", n:"Side 20"},
+{t:"blk", k:"sharh", lbl:"Kommentaren · omskrevet", ar:[
+ ["آخِرُ","ākhiru","slutten av"],["الكَلِمَةِ","al-kalimati","ordet"],["نَفْسُهُ","nafsuhu","selv"],["لَا","lā","ikke"],["يَتَغَيَّرُ","yataghayyaru","endrer seg"],"،",["وَإِنَّمَا","wa-innamā","men bare"],["تَتَغَيَّرُ","tataghayyaru","endrer seg"],["حَالُهُ","ḥāluhu","tilstanden dens"],":",["فَيَكُونُ","fa-yakūnu","så den er"],["مَرْفُوعًا","marfūʿan","marfūʿ"],"،",["ثُمَّ","thumma","så"],["مَنْصُوبًا","manṣūban","manṣūb"],"،",["ثُمَّ","thumma","så"],["مَجْرُورًا","majrūran","majrūr"],"."],
+ no:"Ser du nøye på de tre eksemplene, er selve sluttbokstaven, dāl-en, den samme hele tiden. Det som endrer seg, er tilstanden den står i: marfūʿ i det første eksemplet, manṣūb i det andre og majrūr i det tredje."},
+{t:"blk", k:"sharh", ar:[
+ ["وَهَذَا","wa-hādhā","og denne"],["التَّغَيُّرُ","at-taghayyuru","endringen"],["هُوَ","huwa","er"],["الإِعْرَابُ","al-iʿrābu","iʿrāb"],["عِنْدَ","ʿinda","hos"],["المُؤَلِّفِ","al-muʾallifi","forfatteren"],"،",["وَالحَرَكَاتُ","wa-l-ḥarakātu","og vokalene"],["الثَّلَاثُ","ath-thalāthu","de tre"],["عَلَامَةٌ","ʿalāmatun","er et tegn"],["عَلَيْهِ","ʿalayhi","på den"],"."],
+ no:"Det er denne endringen forfatteren (Ibn Ājurrūm) og de som følger hans syn, kaller iʿrāb. De tre vokalene for rafʿ, naṣb og jarr er bare tegn (ʿalāma) som viser iʿrāb-en."},
+
+{t:"sec", no:"Det samme skjer med muḍāriʿ", ar:[["الفِعْلُ","al-fiʿlu","verbet"],["المُضَارِعُ","al-muḍāriʿu","i imperfektum"]]},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:[
+ "«",["يُسَافِرُ","yusāfiru","reiser"],["إِبْرَاهِيمُ","ibrāhīmu","Ibrāhīm"],"»","·","«",["لَنْ","lan","skal ikke"],["يُسَافِرَ","yusāfira","reise"],["إِبْرَاهِيمُ","ibrāhīmu","Ibrāhīm"],"»","·","«",["لَمْ","lam","gjorde ikke"],["يُسَافِرْ","yusāfir","reise"],["إِبْرَاهِيمُ","ibrāhīmu","Ibrāhīm"],"»"],
+ no:"«Ibrāhīm reiser» · «Ibrāhīm skal ikke reise» · «Ibrāhīm reiste ikke»."},
+{t:"blk", k:"sharh", lbl:"Kommentaren · omskrevet", ar:[
+ ["يُسَافِرُ","yusāfiru","yusāfiru"],["مَرْفُوعٌ","marfūʿun","er marfūʿ"],["لِتَجَرُّدِهِ","li-tajarrudihi","fordi det er fritt"],["مِنَ","mina","fra"],["النَّاصِبِ","an-nāṣibi","nāṣib (det som gir naṣb)"],["وَالجَازِمِ","wa-l-jāzimi","og jāzim (det som gir jazm)"],"،",["فَإِذَا","fa-idhā","og når"],["دَخَلَتْ","dakhalat","kommer foran"],"«",["لَنْ","lan","lan"],"»",["صَارَ","ṣāra","blir det"],["مَنْصُوبًا","manṣūban","manṣūb"],"،",["لِأَنَّهَا","li-annahā","fordi den er"],["عَامِلٌ","ʿāmilun","en ʿāmil"],["يَقْتَضِي","yaqtaḍī","som krever"],["نَصْبَهُ","naṣbahu","at det står i naṣb"],"،",["وَإِذَا","wa-idhā","og når"],["دَخَلَتْ","dakhalat","kommer foran"],"«",["لَمْ","lam","lam"],"»",["صَارَ","ṣāra","blir det"],["مَجْزُومًا","majzūman","majzūm"],"،",["لِأَنَّهَا","li-annahā","fordi den er"],["عَامِلٌ","ʿāmilun","en ʿāmil"],["يَقْتَضِي","yaqtaḍī","som krever"],["جَزْمَهُ","jazmahu","at det står i jazm"],"."],
+ no:"Yusāfiru er marfūʿ fordi verken nāṣib eller jāzim står foran det. Kommer «lan» foran, blir det manṣūb, fordi lan er en ʿāmil som krever naṣb. Kommer «lam» foran, blir det majzūm, fordi lam krever jazm. Rāʾ-en er der hele tiden. Det er bare vokalen på den som endrer seg."},
+
+{t:"sec", no:"To typer: synlig og skjult", ar:[["لَفْظِيٌّ","lafẓiyyun","uttalt (synlig)"],["وَتَقْدِيرِيٌّ","wa-taqdīriyyun","og underforstått (skjult)"]]},
+{t:"blk", k:"cite", lbl:"Sitat fra boka", ar:[
+ ["وَاعْلَمْ","wa-ʿlam","og vit"],["أَنَّ","anna","at"],["هَذَا","hādhā","denne"],["التَّغَيُّرَ","at-taghayyura","endringen"],["يَنْقَسِمُ","yanqasimu","deles"],["إِلَى","ilā","i"],["قِسْمَيْنِ","qismayni","to deler"],":",["لَفْظِيٌّ","lafẓiyyun","uttalt"],"،",["وَتَقْدِيرِيٌّ","wa-taqdīriyyun","og underforstått"],"."],
+ no:"Vit at denne endringen deles i to: lafẓī (uttalt) og taqdīrī (underforstått)."},
+{t:"blk", k:"cite", ar:[
+ ["فَأَمَّا","fa-ammā","når det gjelder"],["اللَّفْظِيُّ","al-lafẓiyyu","den uttalte"],["فَهُوَ","fa-huwa","så er den"],":",["مَا","mā","det som"],["لَا","lā","ikke"],["يَمْنَعُ","yamnaʿu","hindrer"],["مِنَ","mina","fra"],["النُّطْقِ","an-nuṭqi","å uttale"],["بِهِ","bihi","det"],["مَانِعٌ","māniʿun","noe hinder"],"."],
+ no:"Lafẓī er det som ingenting hindrer deg i å uttale, som vokalene på dāl-en i «Muḥammad» og på rāʾ-en i «yusāfiru»."},
+{t:"blk", k:"cite", ar:[
+ ["وَأَمَّا","wa-ammā","og når det gjelder"],["التَّقْدِيرِيُّ","at-taqdīriyyu","den underforståtte"],["فَهُوَ","fa-huwa","så er den"],":",["مَا","mā","det som"],["يَمْنَعُ","yamnaʿu","hindrer"],["مِنَ","mina","fra"],["التَّلَفُّظِ","at-talaffuẓi","å uttale"],["بِهِ","bihi","det"],["مَانِعٌ","māniʿun","et hinder"],["مِنْ","min","av typen"],["تَعَذُّرٍ","taʿadhdhurin","umulighet"],"،",["أَوِ","awi","eller"],["اسْتِثْقَالٍ","istithqālin","tyngde"],"،",["أَوْ","aw","eller"],["مُنَاسَبَةٍ","munāsabatin","tilpasning"],"."],
+ no:"Taqdīrī er det et hinder stopper deg fra å uttale. Hinderet er ett av tre: at det er umulig (taʿadhdhur), at det er for tungt (istithqāl, også kalt thiql), eller at plassen trengs til en vokal som passer (munāsaba)."},
+{t:"note", lbl:"MERK · fra notatene dine", ar:["«",["يَدْعُو","yadʿū","ber"],["عَلِيٌّ","ʿaliyyun","ʿAlī"],"»","·","«",["يَدْعُو","yadʿū","ber"],["الفَتَى","al-fatā","den unge mannen"],"»"],
+ no:"Hele poenget er at iʿrāb enten er lafẓī eller muqaddar. I «yadʿū ʿAliyyun» hører du ḍammaen på ʿAlī, så den er lafẓī. I «yadʿū l-fatā» hører du den ikke, så den er muqaddara. Verbet yadʿū er forresten muqaddar i begge setningene. Det er bare subjektet som er forskjellig."},
+{t:"note", lbl:"MERK · de tre grunnene", nl:[
+ ["Taʿadhdhur: umulig.","Alif kan ikke bære vokal i det hele tatt."],
+ ["Thiql: mulig, men tungt.","«Yadʿuwu» og «al-qāḍiyu» går an å si, men det er tungt, så vokalen uttales ikke."],
+ ["Munāsaba: plassen er opptatt.","Tenk på slutten av ordet som en stol. Kasraen som passer til yāʾ-en sitter allerede der, så ḍammaen får ikke plass."]]},
+
+{t:"sec", no:"Eksemplet: fire skjulte ḍammaer", ar:[["يَدْعُو","yadʿū","ber"],["الفَتَى","al-fatā","den unge mannen"],["وَالقَاضِي","wa-l-qāḍī","og dommeren"],["وَغُلَامِي","wa-ghulāmī","og gutten min"]]},
+{t:"blk", k:"cite", lbl:"Eksempel fra boka", ar:["«",["يَدْعُو","yadʿū","ber"],["الفَتَى","al-fatā","den unge mannen"],["وَالقَاضِي","wa-l-qāḍī","og dommeren"],["وَغُلَامِي","wa-ghulāmī","og gutten min"],"»"],
+ no:"«Den unge mannen, dommeren og gutten min ber.»"},
+{t:"blk", k:"irab", lbl:"Iʿrāb · يَدْعُو", ar:[
+ ["يَدْعُو","yadʿū","yadʿū"],":",["فِعْلٌ","fiʿlun","verb"],["مُضَارِعٌ","muḍāriʿun","i imperfektum"],["مَرْفُوعٌ","marfūʿun","marfūʿ"],["لِتَجَرُّدِهِ","li-tajarrudihi","fordi det er fritt"],["مِنَ","mina","fra"],["النَّاصِبِ","an-nāṣibi","nāṣib"],["وَالجَازِمِ","wa-l-jāzimi","og jāzim"],"،",...W.alama,["الوَاوِ","al-wāwi","wāw-en"],"،",...W.manaa,["الثِّقَلُ","ath-thiqalu","tyngden"],"."],
+ no:"Yadʿū er fiʿl muḍāriʿ. Det er marfūʿ fordi verken nāṣib eller jāzim står foran det. Tegnet på rafʿ er egentlig ḍamma, men den uttales ikke. Den er muqaddara på grunn av thiql (tyngde), siden den skulle stått på en wāw (yadʿuwu)."},
+{t:"blk", k:"irab", lbl:"Iʿrāb · الفَتَى", ar:[
+ ["الفَتَى","al-fatā","al-fatā"],":",["فَاعِلٌ","fāʿilun","subjekt (fāʿil)"],["مَرْفُوعٌ","marfūʿun","marfūʿ"],"،",...W.alama,["الأَلِفِ","al-alifi","alif-en"],"،",...W.manaa,["التَّعَذُّرُ","at-taʿadhdhuru","umuligheten"],"."],
+ no:"Al-fatā er fāʿil, og derfor marfūʿ. Tegnet er også her ḍamma, men den vises ikke, og grunnen er en annen: det går ikke an i det hele tatt å sette ḍamma på en alif. Det kalles taʿadhdhur (umulighet)."},
+{t:"page", n:"Side 21"},
+{t:"blk", k:"irab", lbl:"Iʿrāb · وَالقَاضِي", ar:[
+ ...W.atf,["القَاضِي","al-qāḍī","al-qāḍī"],":",...W.matuf,...W.alama,["اليَاءِ","al-yāʾi","yāʾ-en"],"،",...W.manaa,["الثِّقَلُ","ath-thiqalu","tyngden"],"."],
+ no:"Al-qāḍī er maʿṭūf, altså koblet med «wa» til fāʿil-en, og derfor også marfūʿ. Ḍammaen er muqaddara på grunn av thiql: yāʾ-en gjør den tung å si (al-qāḍiyu)."},
+{t:"blk", k:"irab", lbl:"Iʿrāb · وَغُلَامِي", ar:[
+ ...W.atf,["غُلَامِ","ghulāmi","ghulām"],":",...W.matuf,...W.alama,["مَا","mā","det som (står)"],["قَبْلَ","qabla","foran"],["يَاءِ","yāʾi","yāʾ-en til"],["المُتَكَلِّمِ","al-mutakallimi","den som snakker"],"،",...W.manaa,...W.munasaba,"،",["وَهُوَ","wa-huwa","og det er"],["مُضَافٌ","muḍāfun","muḍāf"],"،",["وَاليَاءُ","wa-l-yāʾu","og yāʾ-en"],["ضَمِيرٌ","ḍamīrun","er et pronomen"],["مُتَّصِلٌ","muttaṣilun","festet"],["مَبْنِيٌّ","mabniyyun","mabnī"],["عَلَى","ʿalā","på"],["السُّكُونِ","as-sukūni","sukūn"],["فِي","fī","i"],["مَحَلِّ","maḥalli","posisjon"],["جَرٍّ","jarrin","jarr"],["مُضَافٌ","muḍāfun","muḍāf"],["إِلَيْهِ","ilayhi","ilayhi"],"."],
+ no:"Ghulāmī er egentlig to ord: ghulām («gutt») og yāʾ («min»). Ghulām er maʿṭūf og marfūʿ, så det skulle hatt ḍamma, men den er skjult. Yāʾ al-mutakallim krever alltid kasra rett foran seg, så mīm-en får kasra. Plassen der ḍammaen skulle stått, er altså opptatt av vokalen som passer til yāʾ-en. Selve yāʾ-en er et pronomen i posisjon jarr, som muḍāf ilayhi."},
+{t:"note", lbl:"Slik sier du det på arabisk", ar:[["لِاشْتِغَالِ","li-shtighāli","fordi er opptatt"],["المَحَلِّ","al-maḥalli","plassen"],["بِحَرَكَةِ","bi-ḥarakati","av vokalen"],["المُنَاسَبَةِ","al-munāsabati","som passer"]],
+ no:"«Fordi plassen er opptatt av vokalen som passer.» Denne grunnen bruker du for ord som ender på yāʾ al-mutakallim. I en full iʿrāb står den etter «manaʿa min ẓuhūrihā», som i iʿrāb-en over."},
+{t:"note", lbl:"MERK", no:"Det heter ghulāmī, ikke al-ghulāmī. Et ord som er muḍāf, kan ikke ha «al-»."},
+{t:"blk", k:"cite", lbl:"Sitat fra boka", ar:[
+ ["فَتَكُونُ","fa-takūnu","så er"],["الضَّمَّةُ","aḍ-ḍammatu","ḍammaen"],["مُقَدَّرَةً","muqaddaratan","underforstått"],["عَلَى","ʿalā","på"],["آخِرِ","ākhiri","slutten av"],["الكَلِمَةِ","al-kalimati","ordet"],"،",...W.manaa,["التَّعَذُّرُ","at-taʿadhdhuru","umuligheten"],"،",["أَوِ","awi","eller"],["الثِّقَلُ","ath-thiqalu","tyngden"],"،",["أَوِ","awi","eller"],...W.munasaba,"."],
+ no:"Så ḍammaen er underforstått på slutten av ordet. Det som hindrer den i å vises, er umulighet, tyngde eller at plassen er opptatt av vokalen som passer."},
+
+{t:"sec", no:"De samme ordene i naṣb og jarr", ar:[["فِي","fī","i"],["النَّصْبِ","an-naṣbi","naṣb"],["وَالجَرِّ","wa-l-jarri","og jarr"]]},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:["«",["لَنْ","lan","ikke (i fremtiden)"],["يَرْضَى","yarḍā","blir fornøyd"],["الفَتَى","al-fatā","den unge mannen"],["وَالقَاضِي","wa-l-qāḍī","og dommeren"],["وَغُلَامِي","wa-ghulāmī","og gutten min"],"»"],
+ no:"«Den unge mannen, dommeren og gutten min vil ikke bli fornøyd.»"},
+{t:"note", lbl:"MERK", no:"Her er det verbet som er manṣūb, fordi lan står foran. Fatḥaen på yarḍā er muqaddara på grunn av taʿadhdhur, siden verbet ender på alif. Al-fatā, al-qāḍī og ghulāmī er fortsatt marfūʿ, med skjult ḍamma av de samme grunnene som før."},
+{t:"blk", k:"cite", ar:["«",["إِنَّ","inna","sannelig"],["الفَتَى","al-fatā","den unge mannen"],["وَغُلَامِي","wa-ghulāmī","og gutten min"],["لَفَائِزَانِ","la-fāʾizāni","er (begge) vinnere"],"»"],
+ no:"«Den unge mannen og gutten min er sannelig vinnere.»"},
+{t:"note", lbl:"MERK", no:"Al-fatā er ism inna og manṣūb, med fatḥa muqaddara (taʿadhdhur). Ghulāmī er maʿṭūf og også manṣūb, med fatḥa muqaddara (munāsaba). Legg merke til at al-qāḍī ikke er med her. I naṣb vises fatḥaen på den (inna l-qāḍiya), så den ville ikke vært et eksempel på skjult iʿrāb."},
+{t:"blk", k:"cite", ar:["«",["مَرَرْتُ","marartu","jeg gikk forbi"],["بِالفَتَى","bi-l-fatā","den unge mannen"],["وَغُلَامِي","wa-ghulāmī","og gutten min"],["وَالقَاضِي","wa-l-qāḍī","og dommeren"],"»"],
+ no:"«Jeg gikk forbi den unge mannen, gutten min og dommeren.»"},
+{t:"note", lbl:"MERK", no:"Alle tre er majrūr, og kasraen er skjult på alle: taʿadhdhur på al-fatā, munāsaba på ghulāmī og thiql på al-qāḍī."},
+
+{t:"sec", no:"Tre typer ord med skjult iʿrāb", ar:[["ثَلَاثَةُ","thalāthatu","tre"],["أَنْوَاعٍ","anwāʿin","typer"]]},
+{t:"blk", k:"sharh", lbl:"Kommentaren · omskrevet", ar:[
+ ["الاسْمُ","al-ismu","substantivet"],["المَقْصُورُ","al-maqṣūru","maqṣūr"],":",["اسْمٌ","ismun","et substantiv"],["آخِرُهُ","ākhiruhu","som ender på"],["أَلِفٌ","alifun","en alif"],["لَازِمَةٌ","lāzimatun","fast"],"،",["وَتُقَدَّرُ","wa-tuqaddaru","og underforstås"],["عَلَيْهِ","ʿalayhi","på det"],["الحَرَكَاتُ","al-ḥarakātu","vokalene"],["الثَّلَاثُ","ath-thalāthu","alle tre"],["لِلتَّعَذُّرِ","li-t-taʿadhdhuri","på grunn av umulighet"],"."],
+ no:"Ism maqṣūr er et substantiv som ender på en fast alif. Alle tre vokalene er skjult, fordi det er umulig (taʿadhdhur) å sette vokal på alif."},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:[["الفَتَى","al-fatā","den unge mannen"],"،",["وَالعَصَا","wa-l-ʿaṣā","stokken"],"،",["وَالحِجَى","wa-l-ḥijā","forstanden"],"،",["وَالرَّحَى","wa-r-raḥā","kvernsteinen"],"،",["وَالرِّضَا","wa-r-riḍā","tilfredsheten"]],
+ no:"Den unge mannen, stokken, forstanden, kvernsteinen, tilfredsheten."},
+{t:"blk", k:"sharh", ar:[
+ ["الاسْمُ","al-ismu","substantivet"],["المَنْقُوصُ","al-manqūṣu","manqūṣ"],":",["اسْمٌ","ismun","et substantiv"],["آخِرُهُ","ākhiruhu","som ender på"],["يَاءٌ","yāʾun","en yāʾ"],["لَازِمَةٌ","lāzimatun","fast"],["مَكْسُورٌ","maksūrun","med kasra på"],["مَا","mā","det som (står)"],["قَبْلَهَا","qablahā","foran den"],"،",["تُقَدَّرُ","tuqaddaru","underforstås"],["عَلَيْهِ","ʿalayhi","på det"],["الضَّمَّةُ","aḍ-ḍammatu","ḍamma"],["وَالكَسْرَةُ","wa-l-kasratu","og kasra"],["لِلثِّقَلِ","li-th-thiqali","på grunn av tyngde"],"،",["وَتَظْهَرُ","wa-taẓharu","og vises"],["عَلَيْهِ","ʿalayhi","på det"],["الفَتْحَةُ","al-fatḥatu","fatḥa"],["لِخِفَّتِهَا","li-khiffatihā","fordi den er lett"],"."],
+ no:"Ism manqūṣ er et substantiv som ender på en fast yāʾ med kasra foran seg. Ḍamma og kasra er skjult på grunn av thiql, men fatḥa vises, fordi den er lett å si: «raʾaytu l-qāḍiya» (jeg så dommeren)."},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:[["القَاضِي","al-qāḍī","dommeren"],"،",["وَالدَّاعِي","wa-d-dāʿī","den som kaller"],"،",["وَالغَازِي","wa-l-ghāzī","krigeren"],"،",["وَالسَّاعِي","wa-s-sāʿī","den som strever"],"،",["وَالآتِي","wa-l-ātī","den som kommer"],"،",["وَالرَّامِي","wa-r-rāmī","den som kaster (skytteren)"]],
+ no:"Dommeren, den som kaller, krigeren, den som strever, den som kommer, skytteren."},
+{t:"note", lbl:"MERK · fra notatene dine", no:"Du skrev at ism manqūṣ er et ism som slutter på yāʾ. Det stemmer nesten, men yāʾ-en må være fast og ha kasra foran seg. Ẓabyun (gaselle) slutter på yāʾ, men bokstaven foran har sukūn, så ordet er ikke manqūṣ og får vanlige, synlige vokaler. Yāʾ-en i ghulāmī er heller ikke en del av ordet. Den er et eget pronomen."},
+{t:"blk", k:"sharh", ar:[
+ ["المُضَافُ","al-muḍāfu","ordet som er muḍāf"],["إِلَى","ilā","til"],["يَاءِ","yāʾi","yāʾ-en til"],["المُتَكَلِّمِ","al-mutakallimi","den som snakker"],":",["تُقَدَّرُ","tuqaddaru","underforstås"],["عَلَيْهِ","ʿalayhi","på det"],["الحَرَكَاتُ","al-ḥarakātu","vokalene"],["الثَّلَاثُ","ath-thalāthu","alle tre"],["لِلمُنَاسَبَةِ","li-l-munāsabati","på grunn av tilpasningen"],"."],
+ no:"Et ord som er muḍāf til yāʾ al-mutakallim («min»), har alle tre vokalene skjult, fordi plassen er opptatt av kasraen som passer til yāʾ-en (munāsaba)."},
+{t:"blk", k:"cite", lbl:"Eksempler fra boka", ar:[["غُلَامِي","ghulāmī","gutten min"],"،",["وَكِتَابِي","wa-kitābī","boka mi"],"،",["وَصَدِيقِي","wa-ṣadīqī","vennen min"],"،",["وَابْنِي","wa-bnī","sønnen min"],"،",["وَأُسْتَاذِي","wa-ustādhī","læreren min"]],
+ no:"Gutten min, boka mi, vennen min, sønnen min, læreren min."},
+
+{t:"sec", no:"Oversikt", ar:[["خُلَاصَةٌ","khulāṣatun","oppsummering"]]},
+{t:"grid"},
+{t:"note", lbl:"MERK · verbene", no:"Det samme gjelder verb. Yadʿū har skjult ḍamma på grunn av thiql. Yarḍā ender på alif, så både ḍamma og fatḥa er skjult på grunn av taʿadhdhur, som i «lan yarḍā»."}
+];
+
+/* Overview table: s = hidden (muqaddar), v = visible */
+const REASON = {"تَعَذُّر":"umulig","ثِقَل":"tungt","مُنَاسَبَة":"plassen er opptatt","خِفَّة":"lett å si"};
+const GRID = [
+ {ar:"الفَتَى", no:"Maqṣūr · ender på alif", c:[["s","تَعَذُّر"],["s","تَعَذُّر"],["s","تَعَذُّر"]]},
+ {ar:"القَاضِي", no:"Manqūṣ · ender på yāʾ", c:[["s","ثِقَل"],["v","خِفَّة"],["s","ثِقَل"]]},
+ {ar:"غُلَامِي", no:"Muḍāf til yāʾ al-mutakallim", c:[["s","مُنَاسَبَة"],["s","مُنَاسَبَة"],["s","مُنَاسَبَة"]]}
+];
+
+const OPEN = new Set(["«","﴿","("]);
+const CLOSE = new Set(["»","﴾",")","،",":","؛",".","؟","!"]);
+const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+
+function wordBtn([ar,tr,gl], quran){
+  const b = el("button", "w"+(quran?" q":""));
+  b.type="button"; b.dataset.tr=tr; b.dataset.gl=gl;
+  b.append(el("span","a",ar));
+  const il = el("span","il"); il.setAttribute("aria-hidden","true");
+  il.append(el("i",null,tr), el("span",null,gl));
+  b.append(il);
+  return b;
+}
+function punct(p, quran){ return el("span", (p==="﴿"||p==="﴾") ? "qb" : (quran ? "q" : "pn"), p); }
+
+function renderLine(items, into){
+  let i=0, inQ=false, first=true;
+  while(i<items.length){
+    const g = el("span","g");
+    while(i<items.length && typeof items[i]==="string" && OPEN.has(items[i])){ if(items[i]==="﴿") inQ=true; g.append(punct(items[i],inQ)); i++; }
+    if(i<items.length && Array.isArray(items[i])){ g.append(wordBtn(items[i],inQ)); i++; }
+    else if(i<items.length && typeof items[i]==="string" && !CLOSE.has(items[i])){ g.append(punct(items[i],inQ)); i++; }
+    while(i<items.length && typeof items[i]==="string" && CLOSE.has(items[i])){ g.append(punct(items[i],inQ)); if(items[i]==="﴾") inQ=false; i++; }
+    if(!g.childNodes.length){ i++; continue; }
+    if(!first) into.append(" ");
+    into.append(g); first=false;
+  }
+}
+
+renderLine(HEAD, document.getElementById("h-ar"));
+document.getElementById("h-ar").setAttribute("dir","rtl");
+document.getElementById("h-ar").setAttribute("lang","ar");
+
+const host = document.getElementById("text");
+function gridEl(){
+  const wrap = el("div","grid");
+  const t = el("table"), thead = el("thead"), hr = el("tr"), tb = el("tbody");
+  ["Ord","Rafʿ","Naṣb","Jarr"].forEach(h => hr.append(el("th",null,h)));
+  thead.append(hr); t.append(thead);
+  GRID.forEach(r => {
+    const tr = el("tr"), c0 = el("td");
+    const a = el("span","gw",r.ar); a.lang="ar"; a.dir="rtl";
+    c0.append(a, el("span","gn",r.no)); tr.append(c0);
+    r.c.forEach(([k,why]) => {
+      const td = el("td"); td.title = REASON[why];
+      td.append(el("span","ch "+k, k==="s" ? "Skjult" : "Synlig"));
+      const w = el("span","rs",why); w.lang="ar"; td.append(w);
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  t.append(tb); wrap.append(t);
+  const lg = el("p","lg");
+  Object.entries(REASON).forEach(([ar,no]) => {
+    const it = el("span"), x = el("span","la",ar); x.lang="ar";
+    it.append(x, " = " + no); lg.append(it);
+  });
+  wrap.append(lg);
+  return wrap;
+}
+for(const b of DATA){
+  if(b.t==="page"){ host.append(el("div","page",b.n)); continue; }
+  if(b.t==="grid"){ host.append(gridEl()); continue; }
+  if(b.t==="sec"){
+    const s=el("div","sec"); s.append(el("h2",null,b.no));
+    const a=el("div","ar"); a.lang="ar"; renderLine(b.ar,a); s.append(a); host.append(s); continue;
+  }
+  const kind = b.t==="poem" ? "poem" : (b.t==="note" ? "note" : b.k);
+  const row = el("section","row k-"+kind);
+  if(b.lbl) row.append(el("div","lbl",b.lbl));
+  if(b.t==="poem"){
+    const ar = el("div","ar"); ar.lang="ar";
+    const p=el("p","poem");
+    b.lines.forEach(l=>{ const h=el("span","hem"); renderLine(l,h); p.append(h); });
+    ar.append(p); row.append(ar);
+  } else if(b.ar){
+    const ar = el("div","ar"); ar.lang="ar";
+    const p=el("p"); renderLine(b.ar,p); ar.append(p); row.append(ar);
+  }
+  const no = el("div","no");
+  if(b.nl) b.nl.forEach(([h,tx]) => { const p=el("p"); p.append(el("b",null,h), " "+tx); no.append(p); });
+  else no.append(el("p",null,b.no));
+  row.append(no);
+  host.append(row);
+}
+
+/* Popover */
+const pop = document.getElementById("pop");
+let active = null;
+function hide(){ if(active){ active.classList.remove("on"); active.removeAttribute("aria-describedby"); } active=null; pop.hidden=true; }
+function show(btn){
+  if(active===btn){ hide(); return; }
+  if(active) active.classList.remove("on");
+  active=btn; btn.classList.add("on"); btn.setAttribute("aria-describedby","pop");
+  pop.querySelector(".tr").textContent = btn.dataset.tr;
+  pop.querySelector(".gl").textContent = btn.dataset.gl;
+  pop.hidden=false; pop.style.left="0px"; pop.style.top="0px";
+  pop.style.animation="none"; void pop.offsetWidth; pop.style.animation="";
+  const r = btn.querySelector(".a").getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const vw = document.documentElement.clientWidth;
+  const cx = r.left + r.width/2;
+  let left = Math.max(8, Math.min(cx - pw/2, vw - pw - 8));
+  const below = r.top - ph - 12 < 8;
+  const top = below ? r.bottom + 12 : r.top - ph - 12;
+  pop.classList.toggle("below", below);
+  pop.style.left = (left + window.scrollX) + "px";
+  pop.style.top = (top + window.scrollY) + "px";
+  pop.style.setProperty("--ax", Math.max(14, Math.min(cx - left, pw - 14)) + "px");
+}
+document.addEventListener("click", e=>{
+  const w = e.target.closest(".w");
+  if(w){ show(w); return; }
+  if(e.target.closest("#pop")) return;
+  const no = e.target.closest(".no");
+  if(no && document.body.classList.contains("notr")) no.classList.toggle("shown");
+  hide();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && active){ const a=active; hide(); a.focus(); } });
+window.addEventListener("resize", hide);
+
+/* Toggles */
+function setToggle(id, cls, on){
+  const b=document.getElementById(id);
+  b.setAttribute("aria-pressed", on?"true":"false");
+  document.body.classList.toggle(cls, on);
+  if(cls==="notr" && !on) document.querySelectorAll(".no.shown").forEach(n=>n.classList.remove("shown"));
+  try{ localStorage.setItem("tuhfa-"+cls, on?"1":"0"); }catch(_){}
+}
+[["t-inter","inter"],["t-notr","notr"]].forEach(([id,cls])=>{
+  let saved=false; try{ saved = localStorage.getItem("tuhfa-"+cls)==="1"; }catch(_){}
+  setToggle(id, cls, saved);
+  document.getElementById(id).addEventListener("click", ()=>{ hide(); setToggle(id, cls, !document.body.classList.contains(cls)); });
+});
+
+/* Quiz */
+const QUIZ = [
+ {q:"Hvorfor er ḍammaen på [الفَتَى] skjult?", ar:"يَدْعُو الفَتَى",
+  o:["Taʿadhdhur: det går ikke an å sette vokal på alif","Thiql: det er tungt å si","Munāsaba: plassen er opptatt","Fordi al-fatā er mabnī"], c:0,
+  ex:"Alif kan ikke bære vokal i det hele tatt, så ḍammaen er umulig å uttale. Det kalles taʿadhdhur."},
+ {q:"Hvorfor er ḍammaen på [يَدْعُو] skjult?",
+  o:["Taʿadhdhur: umulighet","Thiql: tyngde på wāw-en","Munāsaba: plassen er opptatt","Fordi verbet er majzūm"], c:1,
+  ex:"Det går an å si «yadʿuwu», men det er tungt. Derfor er ḍammaen muqaddara på grunn av thiql."},
+ {q:"Hvorfor er ḍammaen på [غُلَامِي] skjult?",
+  o:["Fordi ordet ender på alif","Fordi yāʾ-en gjør den tung","Fordi plassen er opptatt av kasraen som passer til yāʾ al-mutakallim","Fordi ordet er manqūṣ"], c:2,
+  ex:"Yāʾ al-mutakallim krever kasra foran seg, så plassen er opptatt: [لِاشْتِغَالِ المَحَلِّ بِحَرَكَةِ المُنَاسَبَةِ]."},
+ {q:"I hvilket kasus vises vokalen på [القَاضِي]?",
+  o:["Rafʿ","Naṣb","Jarr","Aldri"], c:1,
+  ex:"Fatḥa er lett å si, så den vises: [رَأَيْتُ القَاضِيَ]. Ḍamma og kasra er skjult på grunn av thiql."},
+ {q:"Hvilket ord er ism manqūṣ?",
+  o:["[الرَّامِي]","[العَصَا]","[كِتَابِي]","[ظَبْيٌ]"], c:0,
+  ex:"[الرَّامِي] ender på en fast yāʾ med kasra foran. [ظَبْيٌ] har sukūn foran yāʾ-en, og yāʾ-en i [كِتَابِي] er et eget pronomen."},
+ {q:"Hvilket ord er ism maqṣūr?",
+  o:["[الدَّاعِي]","[الرِّضَا]","[صَدِيقِي]","[مُحَمَّدٌ]"], c:1,
+  ex:"[الرِّضَا] ender på en fast alif, så alle tre vokalene er skjult på grunn av taʿadhdhur."},
+ {q:"Hvorfor passer ikke [القَاضِي] som eksempel på skjult iʿrāb i naṣb?",
+  o:["Fordi fatḥaen vises på den i naṣb","Fordi den ikke kan stå etter inna","Fordi den er maqṣūr","Fordi den er mabnī"], c:0,
+  ex:"I naṣb er fatḥaen synlig: [إِنَّ القَاضِيَ]. Derfor er bare al-fatā og ghulāmī med i bokas eksempel med inna."},
+ {q:"Hva betyr [يَقْتَضِي]?", ar:"عَامِلٌ يَقْتَضِي نَصْبَهُ",
+  o:["Krever","Hindrer","Skjuler","Viser"], c:0,
+  ex:"Yaqtaḍī betyr «krever». Lan er en ʿāmil som krever naṣb på verbet etter seg."}
+];
+const qsEl = document.getElementById("qs");
+let answered = 0, correct = 0;
+function rich(s){
+  const f = document.createDocumentFragment();
+  s.split(/\[(.+?)\]/).forEach((p,i)=>{
+    if(!p) return;
+    if(i%2){ const sp = el("span","ai",p); sp.lang="ar"; sp.dir="rtl"; f.append(sp); }
+    else f.append(p);
+  });
+  return f;
+}
+function updScore(){
+  const n = QUIZ.length;
+  document.getElementById("score-t").textContent = answered < n
+    ? `${answered} av ${n} besvart · ${correct} riktige`
+    : `Ferdig: ${correct} av ${n} riktige` + (correct===n ? ". Alt riktig!" : "");
+}
+function buildQuiz(){
+  qsEl.textContent = ""; answered = 0; correct = 0;
+  QUIZ.forEach((q,qi)=>{
+    const li = el("li","qi");
+    const h = el("h3"); h.append(rich(q.q)); li.append(h);
+    if(q.ar){ const x = el("div","qx",q.ar); x.lang="ar"; li.append(x); }
+    const o = el("div","opts"); o.setAttribute("role","group"); o.setAttribute("aria-label","Svaralternativer");
+    const exp = el("p","exp"); exp.hidden = true; exp.setAttribute("aria-live","polite");
+    q.o.forEach((t,oi)=>{
+      const b = el("button","opt"); b.type="button"; b.id=`q${qi}o${oi}`;
+      b.append(rich(t));
+      const mk = el("span","mk"); mk.setAttribute("aria-hidden","true"); b.append(mk);
+      b.addEventListener("click", ()=>{
+        const right = oi===q.c;
+        [...o.children].forEach((x,xi)=>{
+          x.disabled = true;
+          if(xi===q.c){ x.classList.add("ok"); x.querySelector(".mk").textContent="✓"; }
+          else if(xi===oi){ x.classList.add("bad"); x.querySelector(".mk").textContent="✗"; }
+          else x.classList.add("dim");
+        });
+        exp.textContent = ""; exp.className = "exp" + (right ? "" : " wrong");
+        exp.append(el("b",null,right ? "Riktig. " : "Ikke helt. "), rich(q.ex));
+        exp.hidden = false;
+        answered++; if(right) correct++; updScore();
+      });
+      o.append(b);
+    });
+    li.append(o, exp); qsEl.append(li);
+  });
+  updScore();
+}
+buildQuiz();
+document.getElementById("q-reset").addEventListener("click", ()=>{
+  buildQuiz();
+  document.getElementById("quiz").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+</script>
+
+</body></html>
