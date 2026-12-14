@@ -31,10 +31,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-ui);o
 .top .sub{margin:8px 0 0;color:#BFD9CC;font-size:1.02rem;max-width:52ch}
 .top .ar{grid-column:2;grid-row:1/span 2;margin:0;font:700 clamp(2.6rem,1.8rem + 3.4vw,4.2rem)/1.35 var(--f-ar);color:#E8C16E;direction:rtl}
 @media (max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.top .ar{grid-column:1;grid-row:1;text-align:right}}
+.ttl{display:flex;align-items:center;gap:14px}
+.bb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);
+  color:#F4F7F5;display:grid;place-items:center;cursor:pointer}
+.bb:hover{background:rgba(255,255,255,.2)}
+.bb:focus-visible{outline:2px solid #E8C16E;outline-offset:2px}
+.bb[hidden]{display:none}
+.bb svg{width:22px;height:22px}
+.top.pic{background-image:linear-gradient(180deg,rgba(6,18,13,.2),rgba(6,18,13,.78)),var(--pic);background-size:cover;
+  background-position:center;min-height:clamp(240px,40vw,400px);display:flex;align-items:flex-end}
+.top.pic .wrap{width:100%}
+.top.pic h1,.top.pic .sub,.top.pic .ar{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.top.pic .sub{color:#E6EFEA}
 </style>
-<header class="top">
+<header class="top" id="band">
   <div class="wrap">
-    <h1>Ilm an-Naḥw</h1>
+    <div class="ttl">
+      <button class="bb" id="bb" type="button" aria-label="Bytt banner" title="Bytt banner" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>
+      </button>
+      <h1>Ilm an-Naḥw</h1>
+    </div>
     <p class="sub">Mine lesesider i arabisk grammatikk. Trykk på en leksjon for å åpne den.</p>
     <p class="ar" lang="ar">عِلْمُ النَّحْوِ</p>
   </div>
@@ -86,7 +103,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-ui);o
 const LESSONS = [
   {file:"dars/alamat-al-fil.html", ar:"عَلَامَاتُ الفِعْلِ", no:"Kjennetegnene på verbet",
    book:"at-Tuḥfa as-Saniyya", pages:"14–15", p:14, date:"2026-11-08", quiz:7,
-   topics:"qad sīn sawfa tāʾ at-taʾnīth māḍī muḍāriʿ"}
+   topics:"qad sīn sawfa tāʾ at-taʾnīth māḍī muḍāriʿ"},
+  {file:"dars/irab-lafzi-taqdiri.html", ar:"الإِعْرَابُ اللَّفْظِيُّ وَالتَّقْدِيرِيُّ", no:"Synlig og skjult iʿrāb",
+   book:"at-Tuḥfa as-Saniyya", pages:"19–21", p:19, date:"2026-12-14", quiz:8,
+   topics:"lafẓī taqdīrī muqaddar taʿadhdhur thiql munāsaba maqṣūr manqūṣ yāʾ al-mutakallim yaqtaḍī"}
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -114,6 +134,30 @@ function draw(){
 }
 q.addEventListener("input", draw);
 draw();
+
+/* Banner pictures: put the image files next to index.html and list them here.
+   The button cycles: green -> picture 1 -> picture 2 -> ... -> green */
+const BANNERS = ["banner.jpg"];
+const band = document.getElementById("band"), bb = document.getElementById("bb");
+let pics = [], cur = 0;
+try { cur = Number(localStorage.getItem("ilm-banner")) || 0; } catch(_){}
+function setBanner(i){
+  cur = i;
+  const src = pics[i - 1];
+  band.classList.toggle("pic", Boolean(src));
+  if (src) band.style.setProperty("--pic", `url("${encodeURI(src)}")`);
+  bb.setAttribute("aria-pressed", src ? "true" : "false");
+  try { localStorage.setItem("ilm-banner", String(i)); } catch(_){}
+}
+Promise.all(BANNERS.map(src => new Promise(ok => {
+  const im = new Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src;
+}))).then(found => {
+  pics = found.filter(Boolean);
+  if (!pics.length) return;          /* no picture uploaded yet: keep the button hidden */
+  bb.hidden = false;
+  setBanner(cur <= pics.length ? cur : 0);
+});
+bb.addEventListener("click", () => setBanner((cur + 1) % (pics.length + 1)));
 }
 </script>
 </body>
